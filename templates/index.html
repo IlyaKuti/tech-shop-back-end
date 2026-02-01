@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href="{% static "css/responsive.css" %}">
+    <link rel="website icon" type="png" href="{% static "assets/images/icon-tech-shop.png" %}">
+</head>
+<body>
+    <!-- Nav bar -->
+    <nav>
+        <div class="nav">
+            <div class="techshop">
+                <p>
+                    Techshop
+                </p>
+            </div>
+            <div class="sarech-box">
+                <form method="get">
+                    <input type="text" placeholder="Sarech Product..." class="sarech" name="q">
+                    <button class="sarech-but" type="submit">
+                        Sarech
+                </button>
+                </form>
+            </div>
+            <div class="links">
+                <a href="#" class="links-nav-bar"><p>Contact</p></a>
+                <a href="#" class="links-nav-bar"><p>About</p></a>
+            </div>
+        </div>
+
+    </nav>
+    <header>
+        <!-- Header -->
+        <div class="welcome">
+            <h1 style="margin: 30px 0px 0px 0px;">
+                Welcome to Uor Store
+            </h1>
+            <p>Discover amazing product at unbealable price </p>
+            <button class="but-shop">
+                Shop now
+            </button>
+        </div>
+    </header>
+    <main>
+        <section>
+            <!-- Products -->
+            <div class="products">
+                {% for product in products %}
+                <div class="product">
+                    <img src= {{ product.image.url }} alt="Product image">
+                    <div class="pro-p">
+                        <h3> {{ product.name }} </h3>
+                        <p> {{ product.price }} </p>
+                    </div>
+                    <div class="link-add-to-card">
+                        <a href="#">Add to card</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <!-- Contact -->
+        <section class="contact">
+            <div class="contact-us">
+                <div class="contact-p">
+                    <p>
+                        contact-us
+                    </p>
+                </div>
+                <div class="input-contact">
+                    <input type="text" placeholder="Full Name" class="full-name-contact">
+                    <input type="email" placeholder="Email" class="email-contact">
+                    <input type="text" placeholder="massage" class="massage-contact">
+                    <button class="but">
+                        Send massage
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer">
+            <p class="footer-p">
+                @ 2026 All copyright
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
