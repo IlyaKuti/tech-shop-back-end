@@ -11,7 +11,7 @@ venv/
 # Django
 db.sqlite3
 *.sqlite3
-static/
+static/assets
 media/
 
 # Environment variables
